@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMinhasCompras.Views.NovoProduto"
+    Title="Produto">
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="20"
+            Spacing="15">
+
+            <Label
+                Text="Cadastro de Produto"
+                FontSize="28"
+                HorizontalOptions="Center" />
+
+            <Entry
+                x:Name="txtDescricao"
+                Placeholder="Descrição do produto" />
+
+            <Entry
+                x:Name="txtPreco"
+                Placeholder="Preço"
+                Keyboard="Numeric" />
+
+            <Entry
+                x:Name="txtQuantidade"
+                Placeholder="Quantidade"
+                Keyboard="Numeric" />
+
+            <Button
+                Text="Salvar"
+                Clicked="BtnSalvar_Clicked" />
+
+            <Button
+                Text="Cancelar"
+                Clicked="BtnCancelar_Clicked" />
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

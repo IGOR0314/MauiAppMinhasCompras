@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMinhasCompras.Views.ListaProduto"
+    Title="Minhas Compras">
+
+    <VerticalStackLayout Padding="20" Spacing="10">
+
+        <Label
+            Text="Minhas Compras"
+            FontSize="28"
+            HorizontalOptions="Center" />
+
+        <Button
+            Text="Novo Produto"
+            Clicked="BtnNovoProduto_Clicked" />
+
+        <SearchBar
+            x:Name="txtBusca"
+            Placeholder="Pesquisar produto"
+            TextChanged="TxtBusca_TextChanged" />
+
+        <CollectionView
+            x:Name="listaProdutos"
+            SelectionMode="None">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+
+                    <Border
+                        StrokeThickness="1"
+                        Padding="10"
+                        Margin="0,5">
+
+                        <VerticalStackLayout>
+
+                            <Label
+                                Text="{Binding Descricao}"
+                                FontSize="20"
+                                FontAttributes="Bold" />
+
+                            <Label
+                                Text="{Binding Preco, StringFormat='Preço: R$ {0:F2}'}" />
+
+                            <Label
+                                Text="{Binding Quantidade, StringFormat='Quantidade: {0}'}" />
+
+                            <HorizontalStackLayout Spacing="10">
+
+                                <Button
+                                    Text="Editar"
+                                    Clicked="BtnEditar_Clicked"
+                                    CommandParameter="{Binding .}" />
+
+                                <Button
+                                    Text="Excluir"
+                                    Clicked="BtnExcluir_Clicked"
+                                    CommandParameter="{Binding .}" />
+
+                            </HorizontalStackLayout>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </VerticalStackLayout>
+
+</ContentPage>

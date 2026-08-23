@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MauiAppMinhasCompras.MainPage">
+
+    <VerticalStackLayout
+        Padding="30"
+        Spacing="20"
+        VerticalOptions="Center">
+
+        <Label
+            Text="Minhas Compras"
+            FontSize="32"
+            HorizontalOptions="Center" />
+
+        <Label
+            Text="Aplicativo de controle de compras"
+            FontSize="18"
+            HorizontalOptions="Center" />
+
+        <Button
+            Text="Abrir Lista de Produtos"
+            Clicked="BtnAbrirLista_Clicked" />
+
+    </VerticalStackLayout>
+
+</ContentPage>
