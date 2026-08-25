@@ -6,69 +6,133 @@
     x:Class="MauiAppMinhasCompras.Views.ListaProduto"
     Title="Minhas Compras">
 
-    <VerticalStackLayout Padding="20" Spacing="10">
+    <ContentPage.ToolbarItems>
 
-        <Label
-            Text="Minhas Compras"
-            FontSize="28"
-            HorizontalOptions="Center" />
+        <ToolbarItem
+            Text="Somar"
+            Clicked="ToolbarItem_Clicked_1" />
+
+    </ContentPage.ToolbarItems>
+
+    <VerticalStackLayout
+        Padding="10"
+        Spacing="10">
 
         <Button
-            Text="Novo Produto"
+            Text="+ Novo Produto"
             Clicked="BtnNovoProduto_Clicked" />
 
         <SearchBar
-            x:Name="txtBusca"
-            Placeholder="Pesquisar produto"
-            TextChanged="TxtBusca_TextChanged" />
+            x:Name="txt_search"
+            Placeholder="Busca de Produtos"
+            TextChanged="txt_search_TextChanged" />
 
-        <CollectionView
-            x:Name="listaProdutos"
-            SelectionMode="None">
+        <Grid
+            ColumnDefinitions="50,2*,80,60,80,80,80"
+            Padding="5">
 
-            <CollectionView.ItemTemplate>
+            <Label
+                Grid.Column="0"
+                Text="ID"
+                FontAttributes="Bold" />
+
+            <Label
+                Grid.Column="1"
+                Text="Descrição"
+                FontAttributes="Bold" />
+
+            <Label
+                Grid.Column="2"
+                Text="Preço"
+                FontAttributes="Bold" />
+
+            <Label
+                Grid.Column="3"
+                Text="Qnt"
+                FontAttributes="Bold" />
+
+            <Label
+                Grid.Column="4"
+                Text="Total"
+                FontAttributes="Bold" />
+
+            <Label
+                Grid.Column="5"
+                Text="Editar"
+                FontAttributes="Bold" />
+
+            <Label
+                Grid.Column="6"
+                Text="Excluir"
+                FontAttributes="Bold" />
+
+        </Grid>
+
+        <ListView
+            x:Name="lst_produtos"
+            HasUnevenRows="True"
+            VerticalOptions="FillAndExpand">
+
+            <ListView.ItemTemplate>
+
                 <DataTemplate>
 
-                    <Border
-                        StrokeThickness="1"
-                        Padding="10"
-                        Margin="0,5">
+                    <ViewCell>
 
-                        <VerticalStackLayout>
+                        <Grid
+                            ColumnDefinitions="50,2*,80,60,80,80,80"
+                            Padding="5">
 
                             <Label
+                                Grid.Column="0"
+                                Text="{Binding Id}"
+                                VerticalOptions="Center" />
+
+                            <Label
+                                Grid.Column="1"
                                 Text="{Binding Descricao}"
-                                FontSize="20"
-                                FontAttributes="Bold" />
+                                VerticalOptions="Center" />
 
                             <Label
-                                Text="{Binding Preco, StringFormat='Preço: R$ {0:F2}'}" />
+                                Grid.Column="2"
+                                Text="{Binding Preco, StringFormat='{}{0:F2}'}"
+                                VerticalOptions="Center" />
 
                             <Label
-                                Text="{Binding Quantidade, StringFormat='Quantidade: {0}'}" />
+                                Grid.Column="3"
+                                Text="{Binding Quantidade}"
+                                VerticalOptions="Center" />
 
-                            <HorizontalStackLayout Spacing="10">
+                            <Label
+                                Grid.Column="4"
+                                Text="{Binding Total, StringFormat='{}{0:F2}'}"
+                                VerticalOptions="Center" />
 
-                                <Button
-                                    Text="Editar"
-                                    Clicked="BtnEditar_Clicked"
-                                    CommandParameter="{Binding .}" />
+                            <Button
+                                Grid.Column="5"
+                                Text="Editar"
+                                FontSize="12"
+                                Padding="2"
+                                Clicked="BtnEditar_Clicked"
+                                BindingContext="{Binding .}" />
 
-                                <Button
-                                    Text="Excluir"
-                                    Clicked="BtnExcluir_Clicked"
-                                    CommandParameter="{Binding .}" />
+                            <Button
+                                Grid.Column="6"
+                                Text="Excluir"
+                                FontSize="12"
+                                Padding="2"
+                                Clicked="BtnExcluir_Clicked"
+                                BindingContext="{Binding .}" />
 
-                            </HorizontalStackLayout>
+                        </Grid>
 
-                        </VerticalStackLayout>
-
-                    </Border>
+                    </ViewCell>
 
                 </DataTemplate>
-            </CollectionView.ItemTemplate>
 
-        </CollectionView>
+            </ListView.ItemTemplate>
+
+        </ListView>
 
     </VerticalStackLayout>
 

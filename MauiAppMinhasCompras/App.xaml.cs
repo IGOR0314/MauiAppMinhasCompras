@@ -1,17 +1,23 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using MauiAppMinhasCompras.Helpers;
 
-namespace MauiAppMinhasCompras
+namespace MauiAppMinhasCompras;
+
+public partial class App : Application
 {
-    public partial class App : Application
-    {
-        public App()
-        {
-            InitializeComponent();
-        }
+    private readonly SQLiteDatabaseHelper _database;
 
-        protected override Window CreateWindow(IActivationState? activationState)
-        {
-            return new Window(new AppShell());
-        }
+    public App(SQLiteDatabaseHelper database)
+    {
+        InitializeComponent();
+
+        _database = database;
+    }
+
+    protected override Window CreateWindow(
+        IActivationState? activationState)
+    {
+        return new Window(
+            new NavigationPage(
+                new MainPage(_database)));
     }
 }

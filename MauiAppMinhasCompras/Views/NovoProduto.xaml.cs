@@ -6,6 +6,7 @@ namespace MauiAppMinhasCompras.Views;
 public partial class NovoProduto : ContentPage
 {
     private readonly SQLiteDatabaseHelper _database;
+
     private Produto _produto;
 
     public NovoProduto(SQLiteDatabaseHelper database)
@@ -13,6 +14,8 @@ public partial class NovoProduto : ContentPage
         InitializeComponent();
 
         _database = database;
+
+        _produto = new Produto();
     }
 
     public NovoProduto(
@@ -22,6 +25,7 @@ public partial class NovoProduto : ContentPage
         InitializeComponent();
 
         _database = database;
+
         _produto = produto;
 
         txtDescricao.Text = produto.Descricao;
@@ -55,9 +59,9 @@ public partial class NovoProduto : ContentPage
             return;
         }
 
-        if (!int.TryParse(
+        if (!double.TryParse(
                 txtQuantidade.Text,
-                out int quantidade))
+                out double quantidade))
         {
             await DisplayAlert(
                 "Atenção",
@@ -65,11 +69,6 @@ public partial class NovoProduto : ContentPage
                 "OK");
 
             return;
-        }
-
-        if (_produto == null)
-        {
-            _produto = new Produto();
         }
 
         _produto.Descricao = txtDescricao.Text;

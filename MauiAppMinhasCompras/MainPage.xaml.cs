@@ -14,6 +14,14 @@ public partial class MainPage : ContentPage
         _database = database;
     }
 
+    private async void BtnNovoProduto_Clicked(
+        object sender,
+        EventArgs e)
+    {
+        await Navigation.PushAsync(
+            new NovoProduto(_database));
+    }
+
     private async void BtnAbrirLista_Clicked(
         object sender,
         EventArgs e)

@@ -1,44 +1,45 @@
 ﻿using MauiAppMinhasCompras.Models;
 using SQLite;
 
-namespace MauiAppMinhasCompras.Helpers
+namespace MauiAppMinhasCompras.Helpers;
+
+public class SQLiteDatabaseHelper
 {
-    public class SQLiteDatabaseHelper
+    private readonly SQLiteAsyncConnection _conn;
+
+    public SQLiteDatabaseHelper(string dbPath)
     {
-        readonly SQLiteAsyncConnection _conn;
+        _conn = new SQLiteAsyncConnection(dbPath);
 
-        public SQLiteDatabaseHelper(string path)
-        {
-            _conn = new SQLiteAsyncConnection(path);
-            _conn.CreateTableAsync<Produto>().Wait();
-        }
+        _conn.CreateTableAsync<Produto>().Wait();
+    }
 
-        public Task<int> Insert(Produto p)
-        {
-            return _conn.InsertAsync(p);
-        }
+    public Task<List<Produto>> GetAll()
+    {
+        return _conn
+            .Table<Produto>()
+            .ToListAsync();
+    }
 
-        public Task<int> Update(Produto p)
-        {
-            return _conn.UpdateAsync(p);
-        }
+    public Task<int> Insert(Produto produto)
+    {
+        return _conn.InsertAsync(produto);
+    }
 
-        public Task<int> Delete(int id)
-        {
-            return _conn.Table<Produto>()
-                .DeleteAsync(i => i.Id == id);
-        }
+    public Task<int> Update(Produto produto)
+    {
+        return _conn.UpdateAsync(produto);
+    }
 
-        public Task<List<Produto>> GetAll()
-        {
-            return _conn.Table<Produto>().ToListAsync();
-        }
+    public Task<int> Delete(Produto produto)
+    {
+        return _conn.DeleteAsync(produto);
+    }
 
-        public Task<List<Produto>> Search(string q)
-        {
-            return _conn.Table<Produto>()
-                .Where(p => p.Descricao.Contains(q))
-                .ToListAsync();
-        }
+    public Task<List<Produto>> Search(string q)
+    {
+        return _conn.QueryAsync<Produto>(
+            "SELECT * FROM Produto WHERE Descricao LIKE ?",
+            "%" + q + "%");
     }
 }

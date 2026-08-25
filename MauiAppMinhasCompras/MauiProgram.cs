@@ -1,36 +1,40 @@
 ﻿using Microsoft.Extensions.Logging;
 using MauiAppMinhasCompras.Helpers;
 
-namespace MauiAppMinhasCompras
+namespace MauiAppMinhasCompras;
+
+public static class MauiProgram
 {
-    public static class MauiProgram
+    public static MauiApp CreateMauiApp()
     {
-        public static MauiApp CreateMauiApp()
-        {
-            var builder = MauiApp.CreateBuilder();
+        var builder = MauiApp.CreateBuilder();
 
-            builder
-                .UseMauiApp<App>()
-                .ConfigureFonts(fonts =>
-                {
-                    fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-                    fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
-                });
+        builder
+            .UseMauiApp<App>()
+            .ConfigureFonts(fonts =>
+            {
+                fonts.AddFont(
+                    "OpenSans-Regular.ttf",
+                    "OpenSansRegular");
 
-            string dbPath = Path.Combine(
-                FileSystem.AppDataDirectory,
-                "MinhasCompras.db3");
+                fonts.AddFont(
+                    "OpenSans-Semibold.ttf",
+                    "OpenSansSemibold");
+            });
 
-            builder.Services.AddSingleton<SQLiteDatabaseHelper>(
-                new SQLiteDatabaseHelper(dbPath));
+        string dbPath = Path.Combine(
+            FileSystem.AppDataDirectory,
+            "MinhasCompras.db3");
 
-            builder.Services.AddSingleton<MainPage>();
+        builder.Services.AddSingleton(
+            new SQLiteDatabaseHelper(dbPath));
+
+        builder.Services.AddSingleton<MainPage>();
 
 #if DEBUG
-            builder.Logging.AddDebug();
+        builder.Logging.AddDebug();
 #endif
 
-            return builder.Build();
-        }
+        return builder.Build();
     }
 }
