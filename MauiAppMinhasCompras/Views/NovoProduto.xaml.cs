@@ -37,65 +37,85 @@ public partial class NovoProduto : ContentPage
         object sender,
         EventArgs e)
     {
-        if (string.IsNullOrWhiteSpace(txtDescricao.Text))
+        try
         {
+            if (string.IsNullOrWhiteSpace(txtDescricao.Text))
+            {
+                await DisplayAlert(
+                    "Atenção",
+                    "Informe a descrição do produto.",
+                    "OK");
+
+                return;
+            }
+
+            if (!double.TryParse(
+                    txtPreco.Text,
+                    out double preco))
+            {
+                await DisplayAlert(
+                    "Atenção",
+                    "Informe um preço válido.",
+                    "OK");
+
+                return;
+            }
+
+            if (!double.TryParse(
+                    txtQuantidade.Text,
+                    out double quantidade))
+            {
+                await DisplayAlert(
+                    "Atenção",
+                    "Informe uma quantidade válida.",
+                    "OK");
+
+                return;
+            }
+
+            _produto.Descricao = txtDescricao.Text;
+            _produto.Preco = preco;
+            _produto.Quantidade = quantidade;
+
+            if (_produto.Id == 0)
+            {
+                await _database.Insert(_produto);
+            }
+            else
+            {
+                await _database.Update(_produto);
+            }
+
             await DisplayAlert(
-                "Atenção",
-                "Informe a descrição do produto.",
+                "Sucesso",
+                "Produto salvo com sucesso!",
                 "OK");
 
-            return;
+            await Navigation.PopAsync();
         }
-
-        if (!double.TryParse(
-                txtPreco.Text,
-                out double preco))
+        catch (Exception ex)
         {
             await DisplayAlert(
-                "Atenção",
-                "Informe um preço válido.",
+                "Ops",
+                "Ocorreu um erro ao salvar o produto:\n\n" + ex.Message,
                 "OK");
-
-            return;
         }
-
-        if (!double.TryParse(
-                txtQuantidade.Text,
-                out double quantidade))
-        {
-            await DisplayAlert(
-                "Atenção",
-                "Informe uma quantidade válida.",
-                "OK");
-
-            return;
-        }
-
-        _produto.Descricao = txtDescricao.Text;
-        _produto.Preco = preco;
-        _produto.Quantidade = quantidade;
-
-        if (_produto.Id == 0)
-        {
-            await _database.Insert(_produto);
-        }
-        else
-        {
-            await _database.Update(_produto);
-        }
-
-        await DisplayAlert(
-            "Sucesso",
-            "Produto salvo com sucesso!",
-            "OK");
-
-        await Navigation.PopAsync();
     }
 
     private async void BtnCancelar_Clicked(
         object sender,
         EventArgs e)
     {
-        await Navigation.PopAsync();
+        try
+        {
+            await Navigation.PopAsync();
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Ops",
+                "Ocorreu um erro:\n\n" + ex.Message,
+                "OK");
+        }
     }
 }

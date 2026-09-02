@@ -29,14 +29,24 @@ public partial class ListaProduto : ContentPage
 
     private async Task CarregarProdutos()
     {
-        lista.Clear();
-
-        List<Produto> produtos =
-            await _database.GetAll();
-
-        foreach (Produto produto in produtos)
+        try
         {
-            lista.Add(produto);
+            lista.Clear();
+
+            List<Produto> produtos =
+                await _database.GetAll();
+
+            foreach (Produto produto in produtos)
+            {
+                lista.Add(produto);
+            }
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Ops",
+                "Não foi possível carregar os produtos:\n\n" + ex.Message,
+                "OK");
         }
     }
 
@@ -44,19 +54,39 @@ public partial class ListaProduto : ContentPage
         object sender,
         EventArgs e)
     {
-        await Navigation.PushAsync(
-            new NovoProduto(_database));
+        try
+        {
+            await Navigation.PushAsync(
+                new NovoProduto(_database));
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Ops",
+                "Não foi possível abrir a tela de novo produto:\n\n" + ex.Message,
+                "OK");
+        }
     }
 
     private async void BtnEditar_Clicked(
         object sender,
         EventArgs e)
     {
-        if (sender is Button button &&
-            button.BindingContext is Produto produto)
+        try
         {
-            await Navigation.PushAsync(
-                new NovoProduto(_database, produto));
+            if (sender is Button button &&
+                button.BindingContext is Produto produto)
+            {
+                await Navigation.PushAsync(
+                    new NovoProduto(_database, produto));
+            }
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Ops",
+                "Não foi possível editar o produto:\n\n" + ex.Message,
+                "OK");
         }
     }
 
@@ -64,26 +94,36 @@ public partial class ListaProduto : ContentPage
         object sender,
         EventArgs e)
     {
-        if (sender is Button button &&
-            button.BindingContext is Produto produto)
+        try
         {
-            bool resposta = await DisplayAlert(
-                "Excluir produto",
-                $"Deseja excluir o produto {produto.Descricao}?",
-                "Sim",
-                "Não");
-
-            if (resposta)
+            if (sender is Button button &&
+                button.BindingContext is Produto produto)
             {
-                await _database.Delete(produto);
+                bool resposta = await DisplayAlert(
+                    "Excluir produto",
+                    $"Deseja excluir o produto {produto.Descricao}?",
+                    "Sim",
+                    "Não");
 
-                lista.Remove(produto);
+                if (resposta)
+                {
+                    await _database.Delete(produto);
 
-                await DisplayAlert(
-                    "Sucesso",
-                    "Produto excluído com sucesso!",
-                    "OK");
+                    lista.Remove(produto);
+
+                    await DisplayAlert(
+                        "Sucesso",
+                        "Produto excluído com sucesso!",
+                        "OK");
+                }
             }
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Ops",
+                "Não foi possível excluir o produto:\n\n" + ex.Message,
+                "OK");
         }
     }
 
@@ -91,16 +131,26 @@ public partial class ListaProduto : ContentPage
         object sender,
         TextChangedEventArgs e)
     {
-        string textoBusca = e.NewTextValue ?? "";
-
-        lista.Clear();
-
-        List<Produto> produtos =
-            await _database.Search(textoBusca);
-
-        foreach (Produto produto in produtos)
+        try
         {
-            lista.Add(produto);
+            string textoBusca = e.NewTextValue ?? "";
+
+            lista.Clear();
+
+            List<Produto> produtos =
+                await _database.Search(textoBusca);
+
+            foreach (Produto produto in produtos)
+            {
+                lista.Add(produto);
+            }
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Ops",
+                "Não foi possível realizar a busca:\n\n" + ex.Message,
+                "OK");
         }
     }
 
@@ -108,13 +158,23 @@ public partial class ListaProduto : ContentPage
         object sender,
         EventArgs e)
     {
-        double soma = lista.Sum(i => i.Total);
+        try
+        {
+            double soma = lista.Sum(i => i.Total);
 
-        string msg = $"O total é {soma:C}";
+            string msg = $"O total é {soma:C}";
 
-        await DisplayAlert(
-            "Total dos Produtos",
-            msg,
-            "OK");
+            await DisplayAlert(
+                "Total dos Produtos",
+                msg,
+                "OK");
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Ops",
+                "Não foi possível calcular o total:\n\n" + ex.Message,
+                "OK");
+        }
     }
 }
