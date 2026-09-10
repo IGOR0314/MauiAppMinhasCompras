@@ -12,6 +12,21 @@ public class SQLiteDatabaseHelper
         _conn = new SQLiteAsyncConnection(dbPath);
 
         _conn.CreateTableAsync<Produto>().Wait();
+
+        AdicionarColunaCategoria();
+    }
+
+    private void AdicionarColunaCategoria()
+    {
+        try
+        {
+            _conn.ExecuteAsync(
+                "ALTER TABLE Produto ADD COLUMN Categoria TEXT").Wait();
+        }
+        catch
+        {
+            // A coluna já existe ou não é necessário adicioná-la.
+        }
     }
 
     public Task<List<Produto>> GetAll()

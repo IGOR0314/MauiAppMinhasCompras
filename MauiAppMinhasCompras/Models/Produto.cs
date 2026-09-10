@@ -14,6 +14,8 @@ public class Produto
 
     public double Preco { get; set; }
 
+    public string Categoria { get; set; }
+
     [Ignore]
     public double Total
     {

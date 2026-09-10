@@ -31,6 +31,8 @@ public partial class NovoProduto : ContentPage
         txtDescricao.Text = produto.Descricao;
         txtPreco.Text = produto.Preco.ToString();
         txtQuantidade.Text = produto.Quantidade.ToString();
+
+        pckCategoria.SelectedItem = produto.Categoria;
     }
 
     private async void BtnSalvar_Clicked(
@@ -73,9 +75,20 @@ public partial class NovoProduto : ContentPage
                 return;
             }
 
+            if (pckCategoria.SelectedItem == null)
+            {
+                await DisplayAlert(
+                    "Atenção",
+                    "Selecione uma categoria.",
+                    "OK");
+
+                return;
+            }
+
             _produto.Descricao = txtDescricao.Text;
             _produto.Preco = preco;
             _produto.Quantidade = quantidade;
+            _produto.Categoria = pckCategoria.SelectedItem.ToString();
 
             if (_produto.Id == 0)
             {

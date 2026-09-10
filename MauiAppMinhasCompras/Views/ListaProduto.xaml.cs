@@ -18,6 +18,8 @@ public partial class ListaProduto : ContentPage
         _database = database;
 
         lst_produtos.ItemsSource = lista;
+
+        pckFiltroCategoria.SelectedIndex = 0;
     }
 
     protected override async void OnAppearing()
@@ -154,6 +156,52 @@ public partial class ListaProduto : ContentPage
         }
     }
 
+    private async void PckFiltroCategoria_SelectedIndexChanged(
+        object sender,
+        EventArgs e)
+    {
+        try
+        {
+            if (pckFiltroCategoria.SelectedItem == null)
+            {
+                return;
+            }
+
+            string categoria =
+                pckFiltroCategoria.SelectedItem.ToString();
+
+            List<Produto> produtos =
+                await _database.GetAll();
+
+            lista.Clear();
+
+            if (categoria == "Todas")
+            {
+                foreach (Produto produto in produtos)
+                {
+                    lista.Add(produto);
+                }
+
+                return;
+            }
+
+            foreach (Produto produto in produtos)
+            {
+                if (produto.Categoria == categoria)
+                {
+                    lista.Add(produto);
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Ops",
+                "Não foi possível filtrar os produtos:\n\n" + ex.Message,
+                "OK");
+        }
+    }
+
     private async void ToolbarItem_Clicked_1(
         object sender,
         EventArgs e)
@@ -174,6 +222,24 @@ public partial class ListaProduto : ContentPage
             await DisplayAlert(
                 "Ops",
                 "Não foi possível calcular o total:\n\n" + ex.Message,
+                "OK");
+        }
+    }
+
+    private async void ToolbarItem_Relatorio_Clicked(
+        object sender,
+        EventArgs e)
+    {
+        try
+        {
+            await Navigation.PushAsync(
+                new RelatorioCategoria(_database));
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert(
+                "Ops",
+                "Não foi possível abrir o relatório:\n\n" + ex.Message,
                 "OK");
         }
     }

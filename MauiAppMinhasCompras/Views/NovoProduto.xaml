@@ -31,6 +31,19 @@
                 Placeholder="Quantidade"
                 Keyboard="Numeric" />
 
+            <Picker
+                x:Name="pckCategoria"
+                Title="Selecione a categoria">
+
+                <Picker.Items>
+                    <x:String>Alimentos</x:String>
+                    <x:String>Higiene</x:String>
+                    <x:String>Limpeza</x:String>
+                    <x:String>Outros</x:String>
+                </Picker.Items>
+
+            </Picker>
+
             <Button
                 Text="Salvar"
                 Clicked="BtnSalvar_Clicked" />
